@@ -163,7 +163,7 @@ const ENGLISH={
   progress:{overall:48,quizAvg:72,topicsDone:1,topicsTotal:4,lectures:2,recent:[{t:"Grammar & Usage",s:75,d:"18 Sep"},{t:"Writing Skills",s:65,d:"16 Sep"},{t:"Grammar & Usage",s:80,d:"14 Sep"}],byTopic:[{t:"Grammar & Usage",s:80},{t:"Writing Skills",s:65},{t:"Reading Comprehension",s:45},{t:"Literary Devices",s:0}]}
 };
 const SUBJECT_DATA={dbms:MOCK,english:ENGLISH};
-/* -------- API layer (src/api/voxprep.js) — swap these for fetch() later -------- */
+/* -------- API layer (src/api/learnforge.js) — swap these for fetch() later -------- */
 const wait = ms => new Promise(r=>setTimeout(r,ms));
 const api = {
   getSubjects:async()=>{await wait(100);return SUBJECTS},

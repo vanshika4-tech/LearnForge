@@ -97,7 +97,7 @@ app.post("/api/logout", requireSession, (req, res) => {
 app.get("/", (req, res) => {
   res.json({
     success: true,
-    message: "VoxPrep Backend is running!"
+    message: "LearnForge Backend is running!"
   });
 });
 
@@ -868,7 +868,7 @@ app.get("/api/chunk/:documentId", requireSession, async (req, res) => {
   }
 });
 
-// GENERATE AI LECTURE USING VOXPREP LORA + RAG
+// GENERATE AI LECTURE USING LEARNFORGE LORA + RAG
 // Audio jobs are private to one login and document. Share in-flight work on remount.
 const audioJobs = new Map();
 function audioJobKey(req) {
@@ -1106,7 +1106,7 @@ app.use((error, req, res, next) => {
 // START SERVER
 if (require.main === module) {
   app.listen(PORT, () => {
-    console.log(`VoxPrep Backend running on http://localhost:${PORT}`);
+    console.log(`LearnForge Backend running on http://localhost:${PORT}`);
   });
 }
 

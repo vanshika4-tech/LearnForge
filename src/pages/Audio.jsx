@@ -1,5 +1,5 @@
 ﻿import React, { useEffect, useRef, useState } from "react";
-import { api } from "../api/voxprep.js";
+import { api } from "../api/learnforge.js";
 import "./Audio.css";
 import Btn from "../components/Btn.jsx";
 import AudioPlayer, { formatTime } from "../components/AudioPlayer.jsx";

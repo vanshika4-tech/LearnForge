@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { api } from "../api/voxprep.js";
+import { api } from "../api/learnforge.js";
 import Card from "../components/Card.jsx";
 import Btn from "../components/Btn.jsx";
 import StatCard from "../components/StatCard.jsx";

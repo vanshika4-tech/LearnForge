@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { api } from "../api/voxprep.js";
+import { api } from "../api/learnforge.js";
 import Btn from "../components/Btn.jsx";
 
 /** Login + signup in one component. mode is "login" or "signup". */

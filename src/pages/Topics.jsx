@@ -1,5 +1,5 @@
 ﻿import React, { useState } from "react";
-import { api } from "../api/voxprep.js";
+import { api } from "../api/learnforge.js";
 import Btn from "../components/Btn.jsx";
 import TopicCard, { prioText } from "../components/TopicCard.jsx";
 import { Loading, Empty, ErrorState } from "../components/Loading.jsx";

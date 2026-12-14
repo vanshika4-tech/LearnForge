@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { api } from "./api/voxprep.js";
+import { api } from "./api/learnforge.js";
 import Sidebar from "./components/Sidebar.jsx";
 import Btn from "./components/Btn.jsx";
 import { Modal } from "./components/Loading.jsx";

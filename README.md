@@ -1,7 +1,7 @@
-# VoxPrep — AI-Powered Notes-to-Audio Learning System (Frontend)
+# LearnForge — AI-Powered Notes-to-Audio Learning System (Frontend)
 
 Frontend only. All data comes from `src/mock/data.js` through the mock API layer in
-`src/api/voxprep.js`. No backend, AI, OCR, TTS or database is implemented yet.
+`src/api/learnforge.js`. No backend, AI, OCR, TTS or database is implemented yet.
 
 ## Run
 
@@ -18,5 +18,5 @@ Any valid-looking email and a password of 6+ characters works (validation is cli
 
 ## Connecting a backend later
 
-Only `src/api/voxprep.js` needs to change. Replace each mocked function body with a real
+Only `src/api/learnforge.js` needs to change. Replace each mocked function body with a real
 `fetch()` call. Components never import mock data directly.
