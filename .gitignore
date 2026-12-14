@@ -1,0 +1,61 @@
+# Node.js dependencies
+node_modules/
+dist/
+build/
+
+# Python virtual environments
+venv/
+.venv/
+ocr_venv/
+tts_venv/
+__pycache__/
+*.pyc
+
+# AI models and cache
+.cache/
+.paddlex/
+AI_Model/cache/
+AI_Model/hf_cache/
+AI_Model/model/
+AI_Model.zip
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.ckpt
+
+# Private datasets and test data
+AI_Model/dataset/
+AI_Model/testing/
+AI_Model/ocr_test.png
+AI_Model/tts_test.wav
+
+# Uploaded documents and generated audio
+backend/uploads/
+backend/uploads_old.txt
+
+# Environment variables and sASecrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Backup files
+*_backup.py
+*_backup.js
+*_before_*.py
+*_before_*.js
+*_v1.py
+*_v2.py
+*_v1.js
+*_v2.js
+*.bak
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# System files
+.DS_Store
+Thumbs.db

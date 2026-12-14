@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LearnForge</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#181a2a;--mut:#6a6f85;--line:#e6e8f0;--acc:#4f46e5;--acc2:#7c3aed;--ok:#0f9d76;--warn:#c2761b;--bad:#d14343;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]) @media(prefers-color-scheme:dark){}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;margin:0;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit}
+.btn{border:0;border-radius:10px;padding:11px 18px;background:var(--acc);color:#fff;font-weight:600;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.soft{background:#eceafe;color:var(--acc)}
+.btn.sm{padding:8px 13px;font-size:13.5px}
+.btn.full{width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(20,22,50,.04)}
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-size:13.5px;font-weight:500;color:var(--mut);margin-bottom:6px}
+.field input{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fbfbfe;outline:none}
+.field input:focus{border-color:var(--acc);box-shadow:0 0 0 3px #4f46e51f}
+.err{color:var(--bad);font-size:12.5px;margin-top:5px}
+.muted{color:var(--mut)}
+.row{display:flex;gap:12px;align-items:center}
+.grid{display:grid;gap:16px}
+a.link{color:var(--acc);text-decoration:none;font-weight:500;cursor:pointer}
+/* auth */
+.auth{min-height:100%;display:grid;grid-template-columns:1.05fr .95fr}
+.auth .pitch{background:linear-gradient(160deg,#4f46e5,#7c3aed);color:#fff;padding:56px 48px;display:flex;flex-direction:column;justify-content:center}
+.auth .pane{display:flex;align-items:center;justify-content:center;padding:32px}
+.flow{list-style:none;padding:0;margin:26px 0 0}
+.flow li{padding:9px 0 9px 26px;position:relative;opacity:.93;font-size:14.5px;border-left:1px solid #ffffff40;margin-left:5px}
+.flow li:before{content:"";position:absolute;left:-5px;top:17px;width:9px;height:9px;border-radius:9px;background:#fff}
+/* shell */
+.shell{display:flex;min-height:100vh}
+.side{width:236px;flex:0 0 236px;background:#fff;border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--mut);padding:10px 12px;border-radius:10px;font-size:14.5px;font-weight:500;text-align:left}
+.nav:hover{background:#f3f3fa;color:var(--ink)}
+.nav.on{background:#eceafe;color:var(--acc);font-weight:600}
+.main{flex:1;min-width:0;padding:26px 30px 60px}
+.top{display:none}
+.logo{display:flex;align-items:center;gap:9px;font-family:Sora;font-weight:700;font-size:19px;padding:6px 10px 16px}
+.dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#fff;font-size:14px}
+.pageh{margin-bottom:20px}
+.pageh p{margin:6px 0 0;color:var(--mut)}
+/* bits */
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{font-family:Sora;font-size:26px;display:block;margin-top:4px}
+.bar{height:8px;border-radius:8px;background:#ecedf5;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .4s}
+.tag{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;display:inline-block}
+.t-high{background:#fdecec;color:var(--bad)}.t-med{background:#fdf3e3;color:var(--warn)}.t-low{background:#e8f6f1;color:var(--ok)}
+.drop{border:1.5px dashed #c9cbe0;border-radius:14px;padding:30px 18px;text-align:center;background:#fbfbfe}
+.drop.over{border-color:var(--acc);background:#f4f3ff}
+.file{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:11px 0}
+.step .ic{width:24px;height:24px;border-radius:24px;flex:0 0 24px;display:grid;place-items:center;font-size:12px;background:#ecedf5;color:var(--mut)}
+.step.done .ic{background:var(--ok);color:#fff}.step.now .ic{background:var(--acc);color:#fff}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;padding:13px 15px;margin-bottom:10px}
+.opt.sel{border-color:var(--acc);background:#f4f3ff}
+.opt.right{border-color:var(--ok);background:#effaf6}
+.opt.wrong{border-color:var(--bad);background:#fdf0f0}
+.sec{margin-bottom:16px}
+.sec h4{font-size:15px;margin-bottom:8px}
+.pill{background:#f3f3fa;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:500;color:var(--mut)}
+.pill.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.scroll-x{overflow-x:auto}
+.mini{display:flex;align-items:flex-end;gap:10px;height:120px}
+.mini div{flex:1;background:linear-gradient(180deg,#7c3aed,#4f46e5);border-radius:6px 6px 0 0;min-height:4px}
+@media(max-width:860px){
+ .auth{grid-template-columns:1fr}.auth .pitch{display:none}
+ .shell{display:block}
+ .side{position:fixed;left:0;top:0;z-index:20;transform:translateX(-100%);transition:transform .22s;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+ .side.open{transform:none;box-shadow:0 0 0 100vmax rgba(15,16,40,.4)}
+ .top{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+ .main{padding:18px 14px 60px}
+}
+.subject-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.subject-select,.side-select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfbfe;color:var(--ink);outline:none}.subject-select{max-width:310px}.subject-tree{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.course-block+.course-block{margin-top:12px}.course-title{font-size:12px;color:var(--mut);font-weight:700;margin-bottom:5px}.subject-row{width:100%;border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:9px;color:var(--mut);display:flex;align-items:center;gap:8px;font-size:14px}.subject-row:hover{background:#f5f5fb;color:var(--ink)}.subject-row.active{background:#eceafe;color:var(--acc);font-weight:600}.subject-check{margin-left:auto}.sidebar-subject{margin:0 0 14px;padding:11px 10px;background:#f7f7fc;border:1px solid var(--line);border-radius:12px}.side-select{font-size:12.5px;padding:8px 9px}.side-add{border:0;background:none;color:var(--acc);padding:7px 2px 0;font-size:11.5px;cursor:pointer}.side-add:hover{text-decoration:underline}.subject-select:focus,.side-select:focus{border-color:var(--acc);box-shadow:0 0 0 3px #4f46e51f}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useRef} = React;
+
+/* ---------------- mock data (src/mock/data.js) ---------------- */
+const MOCK = {
+  student:{name:"Aarav Sharma",email:"aarav@college.edu",branch:"B.Tech CSE",semester:5,subject:"Database Management Systems"},
+  files:[
+    {id:1,name:"DBMS_Unit1-3_Notes.pdf",size:"4.2 MB",kind:"notes",date:"12 Sep"},
+    {id:2,name:"DBMS_Handwritten_Class.pdf",size:"7.8 MB",kind:"notes",date:"12 Sep"},
+    {id:3,name:"DBMS_PYQ_2021-2024.pdf",size:"2.1 MB",kind:"pyq",date:"14 Sep"},
+    {id:4,name:"MidSem_PYQ_2023.pdf",size:"860 KB",kind:"pyq",date:"14 Sep"}
+  ],
+  topics:[
+    {id:"norm",name:"Normalization",freq:7,priority:"high",desc:"1NF to BCNF, functional dependencies and decomposition of relations.",done:true},
+    {id:"sql",name:"SQL Queries",freq:6,priority:"high",desc:"Joins, nested queries, aggregate functions and group-by clauses.",done:true},
+    {id:"txn",name:"Transactions & ACID",freq:4,priority:"medium",desc:"Atomicity, consistency, isolation, durability and transaction states.",done:false},
+    {id:"idx",name:"Indexing",freq:3,priority:"medium",desc:"B+ trees, dense vs sparse indexes and their effect on query cost.",done:false},
+    {id:"er",name:"ER Modelling",freq:2,priority:"low",desc:"Entities, relationships, cardinality and conversion to relational schema.",done:false},
+    {id:"cc",name:"Concurrency Control",freq:2,priority:"low",desc:"Locking protocols, deadlock handling and schedule serializability.",done:false}
+  ],
+  explanation:{
+    simple:"Normalization is just tidying up your tables. If the same information keeps repeating in a table, you split that table into smaller ones so each fact is stored in exactly one place.",
+    detailed:"A relation is normalized in stages. 1NF removes multi-valued attributes so every cell holds a single value. 2NF removes partial dependency, where a non-key attribute depends on only part of a composite key. 3NF removes transitive dependency, where a non-key attribute depends on another non-key attribute. BCNF tightens 3NF further: for every functional dependency X → Y, X must be a superkey. Each stage is reached by decomposing the relation while preserving the ability to rejoin it without losing information.",
+    points:["1NF: every attribute holds one atomic value","2NF: no partial dependency on a composite key","3NF: no transitive dependency between non-key attributes","BCNF: the left side of every dependency is a superkey","Decomposition must be lossless and should preserve dependencies"],
+    example:"STUDENT(roll, name, course, instructor) stores the instructor's name again for every student in that course. Because instructor depends on course, not on roll, the table breaks 3NF. Splitting it into STUDENT(roll, name, course) and COURSE(course, instructor) stores each instructor once.",
+    pyq:"Appeared 7 times across the uploaded PYQ sets — most often as a 10-mark question asking you to normalize a given relation up to 3NF or BCNF and state the dependencies at each step."
+  },
+  lecture:{title:"Normalization, step by step",duration:512,
+    text:["Let's understand normalization step by step. Before we touch any rule, ask yourself one question: is the same fact written in more than one row of my table? If the answer is yes, the table needs work.",
+    "Start with first normal form. Every cell must hold a single value. A phone column holding two numbers separated by a comma breaks this rule, so we split it into separate rows.",
+    "Now second normal form. This one only matters when your primary key is made of two or more columns. If some attribute depends on just one half of that key, pull it out into its own table.",
+    "Third normal form deals with a chain. Roll number decides the course, and the course decides the instructor. So instructor depends on roll number only indirectly, through course. Break that chain into two tables.",
+    "BCNF is a stricter version of third normal form. For every dependency you write down, the determinant on the left must be a superkey. If it isn't, decompose again.",
+    "In your papers this topic is usually a ten mark question with a relation and a set of dependencies given. Write the dependencies, find the candidate keys, then justify each normal form in order. Do not skip the justification — that is where most marks are lost."]},
+  quiz:[
+    {q:"A relation is in 1NF when:",o:["Every attribute holds a single atomic value","There is no transitive dependency","Every determinant is a superkey","There are no composite keys"],a:0,why:"1NF only requires atomic values in every cell."},
+    {q:"Partial dependency is removed in:",o:["1NF","2NF","3NF","BCNF"],a:1,why:"2NF removes dependency of a non-key attribute on part of a composite key."},
+    {q:"R(roll, course, instructor) where roll → course and course → instructor violates:",o:["1NF","2NF","3NF","No normal form"],a:2,why:"instructor depends transitively on roll through course, which 3NF forbids."},
+    {q:"BCNF requires that for every functional dependency X → Y:",o:["Y must be atomic","X must be a superkey","Y must be a foreign key","X must be a single attribute"],a:1,why:"BCNF's condition is that the determinant X is a superkey."},
+    {q:"A lossless decomposition guarantees that:",o:["No table grows in size","The original relation can be rebuilt by a join","All dependencies are preserved","Indexes stay valid"],a:0===1?0:1,why:"Lossless means a natural join of the parts returns exactly the original relation."}
+  ],
+  progress:{overall:62,quizAvg:78,topicsDone:2,topicsTotal:6,lectures:3,
+    recent:[{t:"Normalization",s:80,d:"18 Sep"},{t:"SQL Queries",s:60,d:"17 Sep"},{t:"Normalization",s:100,d:"15 Sep"},{t:"ER Modelling",s:70,d:"13 Sep"},{t:"SQL Queries",s:80,d:"11 Sep"}],
+    byTopic:[{t:"Normalization",s:90},{t:"SQL Queries",s:70},{t:"Transactions & ACID",s:45},{t:"Indexing",s:0},{t:"ER Modelling",s:70},{t:"Concurrency Control",s:0}]},
+  activity:[
+    {a:"Quiz completed — Normalization",m:"Scored 8/10",d:"Today, 6:40 PM"},
+    {a:"Audio lecture finished — SQL Queries",m:"9 min 12 s",d:"Yesterday"},
+    {a:"PYQ set analysed",m:"4 papers, 26 topics detected",d:"14 Sep"},
+    {a:"Notes uploaded",m:"DBMS_Unit1-3_Notes.pdf",d:"12 Sep"}
+  ]
+};
+
+const SUBJECTS=[
+  {id:"dbms",course:"Course 4",name:"Database Management Systems",shortName:"DBMS"},
+  {id:"english",course:"Course 4",name:"English",shortName:"English"}
+];
+const ENGLISH={
+  files:[
+    {id:"en1",name:"English_Unit1_Notes.pdf",size:"3.1 MB",kind:"notes",date:"12 Sep"},
+    {id:"en2",name:"English_Literature_Notes.pdf",size:"2.6 MB",kind:"notes",date:"13 Sep"},
+    {id:"en3",name:"English_PYQ_2021-2024.pdf",size:"1.8 MB",kind:"pyq",date:"14 Sep"}
+  ],
+  topics:[
+    {id:"grammar",name:"Grammar & Usage",freq:6,priority:"high",desc:"Tenses, sentence correction, active-passive voice and common usage.",done:true},
+    {id:"writing",name:"Writing Skills",freq:5,priority:"high",desc:"Formal letters, reports, essays and structured academic writing.",done:false},
+    {id:"comprehension",name:"Reading Comprehension",freq:4,priority:"medium",desc:"Finding main ideas, inference, tone and evidence from passages.",done:false},
+    {id:"literature",name:"Literary Devices",freq:3,priority:"medium",desc:"Figures of speech, imagery, symbolism and poetic devices.",done:false}
+  ],
+  explanation:{simple:"Writing a good answer is about arranging ideas in a clear order: understand the question, choose the main points, explain them simply, and finish clearly.",detailed:"Strong academic writing uses a clear structure. Start with the purpose, develop it with relevant evidence and examples, and use transitions so each paragraph connects to the next.",points:["Understand the question first","Use a clear introduction and structure","Support points with relevant examples","Use correct grammar and transitions","End with a focused conclusion"],example:"For a short report, write the purpose first, explain key findings in separate paragraphs, and close with the main conclusion.",pyq:"Appeared repeatedly across the uploaded PYQ sets, especially in questions on writing skills, grammar and comprehension."},
+  lecture:{title:"Writing skills, step by step",duration:420,text:["Let's make academic writing simple.","First understand exactly what the question asks.","Next make a quick structure with an introduction, key points and conclusion.","Use short, clear sentences and connect ideas with transitions.","Finally, check grammar, spelling and whether every point answers the question."]},
+  quiz:[
+    {q:"A clear academic answer should begin by:",o:["Ignoring the question","Understanding what the question asks","Adding unrelated examples","Writing the conclusion first"],a:1,why:"Understanding the question keeps the answer relevant."},
+    {q:"Which helps connect ideas between paragraphs?",o:["Random facts","Transitions","Repeated sentences","Only headings"],a:1,why:"Transitions show the relationship between ideas."},
+    {q:"A conclusion should mainly:",o:["Introduce a new unrelated topic","Restate every sentence","Close the main argument clearly","Add random quotations"],a:2,why:"A conclusion brings the main discussion to a focused close."}
+  ],
+  progress:{overall:48,quizAvg:72,topicsDone:1,topicsTotal:4,lectures:2,recent:[{t:"Grammar & Usage",s:75,d:"18 Sep"},{t:"Writing Skills",s:65,d:"16 Sep"},{t:"Grammar & Usage",s:80,d:"14 Sep"}],byTopic:[{t:"Grammar & Usage",s:80},{t:"Writing Skills",s:65},{t:"Reading Comprehension",s:45},{t:"Literary Devices",s:0}]}
+};
+const SUBJECT_DATA={dbms:MOCK,english:ENGLISH};
+/* -------- API layer (src/api/voxprep.js) — swap these for fetch() later -------- */
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+const api = {
+  getSubjects:async()=>{await wait(100);return SUBJECTS},
+  login:async(e,p)=>{await wait(300);return {...MOCK.student,email:e}},
+  signup:async(n,e)=>{await wait(300);return {...MOCK.student,name:n,email:e}},
+  uploadNotes:async(f,s)=>{await wait(300);return {ok:true,files:f}},
+  uploadPYQs:async(f,s)=>{await wait(300);return {ok:true,files:f}},
+  analyzeMaterial:async(s)=>{await wait(200);return {jobId:"job_001"}},
+  getImportantTopics:async(s)=>{await wait(200);return (SUBJECT_DATA[s]||MOCK).topics},
+  getTopicExplanation:async(id,s)=>{await wait(200);return (SUBJECT_DATA[s]||MOCK).explanation},
+  generateLecture:async(id,s)=>{await wait(200);return (SUBJECT_DATA[s]||MOCK).lecture},
+  generateAudio:async(id,s)=>{await wait(200);return {url:null,duration:(SUBJECT_DATA[s]||MOCK).lecture.duration}},
+  generateQuiz:async(id,s)=>{await wait(200);return (SUBJECT_DATA[s]||MOCK).quiz},
+  getProgress:async(s)=>{await wait(200);return (SUBJECT_DATA[s]||MOCK).progress},
+  getFiles:async(s)=>{await wait(200);return (SUBJECT_DATA[s]||MOCK).files},
+  getRecentActivity:async(s)=>{await wait(150);return (SUBJECT_DATA[s]||MOCK).activity||[]}
+};
+
+/* ---------------- shared components (src/components/) ---------------- */
+const Btn=({children,variant="",size="",...p})=><button className={`btn ${variant} ${size}`} {...p}>{children}</button>;
+const Card=({children,style})=><div className="card" style={style}>{children}</div>;
+const StatCard=({label,value,sub})=>(<div className="stat"><span className="muted" style={{fontSize:13.5}}>{label}</span><b>{value}</b>{sub&&<span className="muted" style={{fontSize:12.5}}>{sub}</span>}</div>);
+const ProgressBar=({value})=><div className="bar"><i style={{width:value+"%"}}/></div>;
+const Loading=({label})=>(<div style={{padding:40,textAlign:"center"}} className="muted">{label||"Loading…"}</div>);
+const Empty=({title,note,action})=>(<Card style={{textAlign:"center",padding:40}}><h3>{title}</h3><p className="muted" style={{margin:"8px 0 16px"}}>{note}</p>{action}</Card>);
+const Modal=({title,children,onClose})=>(<div onClick={onClose} style={{position:"fixed",inset:0,background:"rgba(18,19,45,.45)",display:"grid",placeItems:"center",zIndex:50,padding:16}}><div onClick={e=>e.stopPropagation()} className="card" style={{maxWidth:420,width:"100%"}}><h3>{title}</h3><div style={{marginTop:10}}>{children}</div></div></div>);
+const prioClass=p=>p==="high"?"t-high":p==="medium"?"t-med":"t-low";
+const prioText=p=>p==="high"?"Frequently asked":p==="medium"?"Medium frequency":"Less frequent";
+
+const TopicCard=({topic,onLearn})=>(
+  <Card>
+    <div className="row" style={{justifyContent:"space-between",alignItems:"flex-start"}}>
+      <h3 style={{fontSize:17}}>{topic.name}</h3>
+      <span className={"tag "+prioClass(topic.priority)}>{prioText(topic.priority)}</span>
+    </div>
+    <p className="muted" style={{margin:"8px 0 14px",fontSize:14}}>{topic.desc}</p>
+    <div className="row" style={{justifyContent:"space-between",marginBottom:6,fontSize:13}}>
+      <span className="muted">Appeared in uploaded PYQs</span><b>{topic.freq}×</b>
+    </div>
+    <ProgressBar value={Math.min(100,topic.freq*14)}/>
+    <Btn full style={{marginTop:14}} onClick={()=>onLearn(topic)}>Learn topic</Btn>
+  </Card>
+);
+
+const FileUploader=({label,hint,accept,files,onAdd,onRemove})=>{
+  const ref=useRef(); const [over,setOver]=useState(false);
+  const add=list=>onAdd([...list].map(f=>({id:Math.random(),name:f.name,size:(f.size/1048576).toFixed(1)+" MB"})));
+  return (<Card>
+    <h3 style={{fontSize:16}}>{label}</h3>
+    <p className="muted" style={{margin:"6px 0 14px",fontSize:13.5}}>{hint}</p>
+    <div className={"drop"+(over?" over":"")}
+      onDragOver={e=>{e.preventDefault();setOver(true)}} onDragLeave={()=>setOver(false)}
+      onDrop={e=>{e.preventDefault();setOver(false);add(e.dataTransfer.files)}}>
+      <div style={{fontSize:26}}>⬆</div>
+      <p style={{margin:"8px 0 12px",fontSize:14}}>Drag files here, or</p>
+      <Btn variant="ghost" size="sm" onClick={()=>ref.current.click()}>Browse files</Btn>
+      <input ref={ref} type="file" multiple accept={accept} hidden onChange={e=>add(e.target.files)}/>
+      <p className="muted" style={{margin:"12px 0 0",fontSize:12.5}}>{accept} · up to 25 MB each</p>
+    </div>
+    {files.map(f=>(<div key={f.id} className="file"><span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>📄 {f.name}</span>
+      <span className="row" style={{flex:"0 0 auto"}}><span className="muted" style={{fontSize:13}}>{f.size}</span>
+      <button className="link" style={{border:0,background:"none",color:"var(--bad)"}} onClick={()=>onRemove(f.id)}>Remove</button></span></div>))}
+  </Card>);
+};
+
+const AudioPlayer=({duration})=>{
+  const [t,setT]=useState(0),[play,setPlay]=useState(false),[rate,setRate]=useState(1);
+  useEffect(()=>{if(!play)return;const i=setInterval(()=>setT(x=>x+rate>=duration?(setPlay(false),duration):x+rate),1000);return()=>clearInterval(i)},[play,rate,duration]);
+  const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+  return (<Card>
+    <div className="row" style={{gap:16}}>
+      <button className="btn" style={{width:52,height:52,borderRadius:52,fontSize:18,padding:0,flex:"0 0 52px"}} onClick={()=>setPlay(p=>!p)}>{play?"❚❚":"▶"}</button>
+      <div style={{flex:1,minWidth:0}}>
+        <ProgressBar value={t/duration*100}/>
+        <div className="row" style={{justifyContent:"space-between",marginTop:8,fontSize:13}} >
+          <span className="muted">{fmt(t)} / {fmt(duration)}</span>
+          <span className="row" style={{gap:6}}>{[0.75,1,1.25,1.5].map(r=>
+            <button key={r} className={"pill"+(rate===r?" on":"")} style={{padding:"3px 9px",fontSize:12.5,border:"1px solid var(--line)"}} onClick={()=>setRate(r)}>{r}×</button>)}</span>
+        </div>
+      </div>
+    </div>
+    <p className="muted" style={{margin:"14px 0 0",fontSize:12.5}}>Mock player. The lecture text below is what will be sent to the text-to-speech engine.</p>
+  </Card>);
+};
+
+const QuizQuestion=({item,index,total,picked,onPick,reveal})=>(
+  <Card>
+    <div className="row" style={{justifyContent:"space-between",marginBottom:6,fontSize:13}}>
+      <span className="muted">Question {index+1} of {total}</span><span className="muted">{Math.round((index+1)/total*100)}%</span>
+    </div>
+    <ProgressBar value={(index+1)/total*100}/>
+    <h3 style={{fontSize:17,margin:"18px 0 16px"}}>{item.q}</h3>
+    {item.o.map((o,i)=>{
+      let cls="opt"+(picked===i?" sel":"");
+      if(reveal) cls="opt"+(i===item.a?" right":picked===i?" wrong":"");
+      return <button key={i} className={cls} onClick={()=>!reveal&&onPick(i)}>{String.fromCharCode(65+i)}.  {o}</button>;
+    })}
+    {reveal&&<p className="muted" style={{fontSize:13.5,margin:0}}>{item.why}</p>}
+  </Card>
+);
+
+/* ---------------- pages (src/pages/) ---------------- */
+function Auth({mode,go,onAuth}){
+  const [f,setF]=useState({name:"",email:"",pass:"",c:""}),[e,setE]=useState({}),[busy,setBusy]=useState(false);
+  const set=k=>ev=>setF({...f,[k]:ev.target.value});
+  const submit=async()=>{
+    const er={};
+    if(mode==="signup"&&f.name.trim().length<3) er.name="Enter your full name.";
+    if(!/^\S+@\S+\.\S+$/.test(f.email)) er.email="Enter a valid email address.";
+    if(f.pass.length<6) er.pass="Password must be at least 6 characters.";
+    if(mode==="signup"&&f.c!==f.pass) er.c="Passwords do not match.";
+    setE(er); if(Object.keys(er).length) return;
+    setBusy(true);
+    const u = mode==="login"? await api.login(f.email,f.pass) : await api.signup(f.name,f.email);
+    setBusy(false); onAuth(u);
+  };
+  return (<div className="auth">
+    <div className="pitch">
+      <div className="row"><span className="dot">L</span><h2 style={{fontSize:22}}>LearnForge</h2></div>
+      <h1 style={{fontSize:30,marginTop:28,lineHeight:1.25,maxWidth:420}}>Your own notes and past papers, turned into lectures you can listen to.</h1>
+      <ul className="flow">
+        <li>Upload your class notes and previous year questions</li>
+        <li>See which topics your papers keep coming back to</li>
+        <li>Read a plain explanation, then hear the lecture</li>
+        <li>Take a quiz on that topic and watch your progress</li>
+      </ul>
+    </div>
+    <div className="pane"><div style={{width:"100%",maxWidth:380}}>
+      <div className="row" style={{marginBottom:22}}><span className="dot">L</span><b style={{fontFamily:"Sora",fontSize:19}}>LearnForge</b></div>
+      <h1 style={{fontSize:25}}>{mode==="login"?"Welcome back":"Create your account"}</h1>
+      <p className="muted" style={{margin:"7px 0 22px"}}>{mode==="login"?"Sign in to pick up where you left off.":"Start with one subject and its past papers."}</p>
+      {mode==="signup"&&<label className="field"><span>Full name</span><input value={f.name} onChange={set("name")} placeholder="Aarav Sharma"/>{e.name&&<div className="err">{e.name}</div>}</label>}
+      <label className="field"><span>College email</span><input value={f.email} onChange={set("email")} placeholder="you@college.edu"/>{e.email&&<div className="err">{e.email}</div>}</label>
+      <label className="field"><span>Password</span><input type="password" value={f.pass} onChange={set("pass")} placeholder="••••••••"/>{e.pass&&<div className="err">{e.pass}</div>}</label>
+      {mode==="signup"&&<label className="field"><span>Confirm password</span><input type="password" value={f.c} onChange={set("c")}/>{e.c&&<div className="err">{e.c}</div>}</label>}
+      {mode==="login"&&<div className="row" style={{justifyContent:"space-between",marginBottom:18,fontSize:13.5}}>
+        <label className="row" style={{gap:7}}><input type="checkbox" style={{width:"auto"}}/> Remember me</label>
+        <a className="link" onClick={()=>alert("Password reset is not wired up in this frontend build.")}>Forgot password?</a></div>}
+      <Btn full disabled={busy} onClick={submit}>{busy?"Please wait…":mode==="login"?"Sign in":"Create account"}</Btn>
+      <p className="muted" style={{textAlign:"center",marginTop:16,fontSize:14}}>
+        {mode==="login"?"New to LearnForge? ":"Already have an account? "}
+        <a className="link" onClick={()=>go(mode==="login"?"signup":"login")}>{mode==="login"?"Create one":"Sign in"}</a></p>
+    </div></div>
+  </div>);
+}
+
+function Dashboard({user,go,topics,files,subjectId}){
+  const high=topics.filter(t=>t.priority==="high").length;
+  return (<>
+    <div className="pageh"><h1 style={{fontSize:25}}>Hello, {user.name.split(" ")[0]}</h1>
+      <p>{user.branch} · Semester {user.semester} · {user.subject}</p></div>
+    <Card style={{background:"linear-gradient(140deg,#4f46e5,#7c3aed)",color:"#fff",border:0,marginBottom:20}}>
+      <h2 style={{fontSize:19,maxWidth:520}}>LearnForge studies your own material, not a generic syllabus.</h2>
+      <p style={{margin:"9px 0 16px",opacity:.92,fontSize:14.5,maxWidth:560}}>Your notes tell it what you were taught. Your past papers tell it what gets asked. Where the two overlap is what you hear first.</p>
+      <div className="row" style={{flexWrap:"wrap"}}>
+        <Btn variant="ghost" onClick={()=>go("upload")}>Upload study material</Btn>
+        <Btn variant="ghost" onClick={()=>go("topics")}>Start learning</Btn></div>
+    </Card>
+    <div className="grid" style={{gridTemplateColumns:"repeat(auto-fit,minmax(170px,1fr))",marginBottom:20}}>
+      <StatCard label="Materials uploaded" value={files.length} sub={`${files.filter(f=>f.kind==="pyq").length} PYQ sets`}/>
+      <StatCard label="Topics detected" value={topics.length} sub={`${high} frequently asked`}/>
+      <StatCard label="Quizzes completed" value={5} sub="across 3 topics"/>
+      <StatCard label="Average quiz score" value="78%" sub="last 5 attempts"/>
+    </div>
+    <div className="grid" style={{gridTemplateColumns:"minmax(0,1.4fr) minmax(0,1fr)"}}>
+      <Card><h3 style={{fontSize:16,marginBottom:4}}>Recent study activity</h3>
+        {MOCK.activity.map((a,i)=>(<div key={i} style={{padding:"12px 0",borderBottom:i<3?"1px solid var(--line)":0}}>
+          <div style={{fontWeight:500,fontSize:14.5}}>{a.a}</div>
+          <div className="row" style={{justifyContent:"space-between"}}><span className="muted" style={{fontSize:13}}>{a.m}</span><span className="muted" style={{fontSize:12.5}}>{a.d}</span></div></div>))}
+      </Card>
+      <Card><h3 style={{fontSize:16,marginBottom:12}}>Next up</h3>
+        {topics.filter(t=>!t.done).slice(0,3).map(t=>(<div key={t.id} className="row" style={{justifyContent:"space-between",padding:"9px 0"}}>
+          <span><div style={{fontWeight:500,fontSize:14.5}}>{t.name}</div><span className="muted" style={{fontSize:12.5}}>{t.freq}× in PYQs</span></span>
+          <Btn size="sm" variant="soft" onClick={()=>go("learn",t)}>Learn</Btn></div>))}
+      </Card>
+    </div>
+  </>);
+}
+
+function Upload({go,notes,pyqs,setNotes,setPyqs,subjectId,selectedSubject}){
+  const ready=notes.length&&pyqs.length;
+  return (<>
+    <div className="pageh"><h1 style={{fontSize:25}}>Upload study material</h1>
+      <p>LearnForge needs both halves: what you were taught, and what has been asked.</p></div>
+    <div className="grid" style={{gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))"}}>
+      <FileUploader label="Class notes and study material" hint="Lecture notes, handwritten scans, unit-wise material or a textbook chapter."
+        accept="PDF, DOCX, images" files={notes} onAdd={f=>setNotes([...notes,...f])} onRemove={id=>setNotes(notes.filter(x=>x.id!==id))}/>
+      <FileUploader label="Previous year questions" hint="Question papers from past sessions. More papers make the frequency count more reliable."
+        accept="PDF question papers" files={pyqs} onAdd={f=>setPyqs([...pyqs,...f])} onRemove={id=>setPyqs(pyqs.filter(x=>x.id!==id))}/>
+    </div>
+    <Card style={{marginTop:18}}>
+      <div className="row" style={{justifyContent:"space-between",flexWrap:"wrap",gap:14}}>
+        <span className="muted" style={{fontSize:14}}>{notes.length} notes file(s) · {pyqs.length} PYQ file(s) selected</span>
+        <Btn disabled={!ready} onClick={()=>go("processing")}>Upload and analyse</Btn></div>
+      {!ready&&<p className="muted" style={{fontSize:13,margin:"10px 0 0"}}>Add at least one file to each side to continue.</p>}
+    </Card>
+  </>);
+}
+
+const STEPS=["Reading uploaded documents","Extracting text from pages","Analysing your notes","Analysing the PYQ sets","Finding repeated topics","Preparing your learning material"];
+function Processing({go}){
+  const [i,setI]=useState(0);
+  useEffect(()=>{const t=setInterval(()=>setI(x=>{if(x>=STEPS.length){clearInterval(t);go("topics");return x}return x+1}),1100);return()=>clearInterval(t)},[]);
+  return (<div style={{maxWidth:560,margin:"40px auto"}}>
+    <div className="pageh" style={{textAlign:"center"}}><h1 style={{fontSize:23}}>Analysing your material</h1>
+      <p>This takes a moment. You can leave the page open.</p></div>
+    <Card>
+      <ProgressBar value={i/STEPS.length*100}/>
+      <div style={{marginTop:16}}>
+        {STEPS.map((s,k)=>(<div key={k} className={"step "+(k<i?"done":k===i?"now":"")}>
+          <span className="ic">{k<i?"✓":k+1}</span>
+          <span style={{fontSize:14.5,color:k<=i?"var(--ink)":"var(--mut)"}}>{s}</span></div>))}
+      </div>
+      <p className="muted" style={{fontSize:12.5,marginBottom:0}}>Mock processing for this build — analyzeMaterial() will poll a real job here.</p>
+    </Card>
+  </div>);
+}
+
+function Topics({go,subjectId}){
+  const [list,setList]=useState(null),[filter,setFilter]=useState("all");
+  useEffect(()=>{api.getImportantTopics(subjectId).then(setList)},[]);
+  if(!list) return <Loading label="Loading topics from your PYQs…"/>;
+  const map={all:()=>true,high:t=>t.priority==="high",medium:t=>t.priority==="medium",low:t=>t.priority==="low"};
+  const shown=list.filter(map[filter]);
+  return (<>
+    <div className="pageh"><h1 style={{fontSize:25}}>Important topics</h1>
+      <p>Ranked by how often each topic appeared across your uploaded question papers.</p></div>
+    <div className="row" style={{flexWrap:"wrap",marginBottom:18}}>
+      {[["all","All"],["high","Frequently asked"],["medium","Medium"],["low","Less frequent"]].map(([k,l])=>
+        <button key={k} className={"pill"+(filter===k?" on":"")} onClick={()=>setFilter(k)}>{l}</button>)}
+    </div>
+    {shown.length===0? <Empty title="No topics in this band" note="Try another filter, or upload more question papers."/> :
+    <div className="grid" style={{gridTemplateColumns:"repeat(auto-fill,minmax(290px,1fr))"}}>
+      {shown.map(t=><TopicCard key={t.id} topic={t} onLearn={t=>go("learn",t)}/>)}
+    </div>}
+  </>);
+}
+
+function Learn({topic,go,subjectId}){
+  const [ex,setEx]=useState(null);
+  useEffect(()=>{api.getTopicExplanation(topic.id,subjectId).then(setEx)},[topic.id]);
+  if(!ex) return <Loading label="Preparing the explanation…"/>;
+  return (<div style={{maxWidth:760}}>
+    <button className="link" style={{border:0,background:"none",padding:0,marginBottom:10}} onClick={()=>go("topics")}>← Important topics</button>
+    <div className="pageh"><h1 style={{fontSize:26}}>{topic.name}</h1>
+      <p><span className={"tag "+prioClass(topic.priority)}>{prioText(topic.priority)}</span> <span style={{marginLeft:8}}>Appeared {topic.freq}× in uploaded PYQs</span></p></div>
+    <Card>
+      <div className="sec"><h4>Simple explanation</h4><p style={{margin:0,fontSize:15.5}}>{ex.simple}</p></div>
+      <div className="sec"><h4>Detailed explanation</h4><p style={{margin:0,color:"var(--mut)"}}>{ex.detailed}</p></div>
+      <div className="sec"><h4>Key points</h4><ul style={{margin:0,paddingLeft:20,color:"var(--mut)"}}>{ex.points.map((p,i)=><li key={i} style={{marginBottom:5}}>{p}</li>)}</ul></div>
+      <div className="sec"><h4>Worked example</h4><p style={{margin:0,color:"var(--mut)",background:"#fbfbfe",border:"1px solid var(--line)",borderRadius:10,padding:14}}>{ex.example}</p></div>
+      <div className="sec" style={{marginBottom:0}}><h4>How it shows up in your PYQs</h4><p style={{margin:0,color:"var(--mut)"}}>{ex.pyq}</p></div>
+    </Card>
+    <div className="row" style={{marginTop:16,flexWrap:"wrap"}}>
+      <Btn onClick={()=>go("audio",topic)}>Start audio lecture</Btn>
+      <Btn variant="ghost" onClick={()=>go("quiz",topic)}>Take quiz</Btn>
+    </div>
+  </div>);
+}
+
+function Audio({topic,go,subjectId}){
+  const [lec,setLec]=useState(null);
+  useEffect(()=>{api.generateLecture(topic.id,subjectId).then(setLec)},[topic.id]);
+  if(!lec) return <Loading label="Generating the lecture…"/>;
+  return (<div style={{maxWidth:760}}>
+    <button className="link" style={{border:0,background:"none",padding:0,marginBottom:10}} onClick={()=>go("learn",topic)}>← {topic.name}</button>
+    <div className="pageh"><h1 style={{fontSize:25}}>{lec.title}</h1><p>{topic.name} · teacher-style lecture · 8 min 32 s</p></div>
+    <AudioPlayer duration={lec.duration}/>
+    <Card style={{marginTop:16}}>
+      <h3 style={{fontSize:16,marginBottom:12}}>Lecture transcript</h3>
+      {lec.text.map((p,i)=><p key={i} style={{color:i===0?"var(--ink)":"var(--mut)",fontSize:15.5}}>{p}</p>)}
+    </Card>
+    <Btn style={{marginTop:16}} onClick={()=>go("quiz",topic)}>Take the quiz on this topic</Btn>
+  </div>);
+}
+
+function Quiz({topic,go,subjectId}){
+  const [qs,setQs]=useState(null),[i,setI]=useState(0),[ans,setAns]=useState({}),[done,setDone]=useState(false);
+  useEffect(()=>{api.generateQuiz(topic.id,subjectId).then(setQs)},[topic.id]);
+  if(!qs) return <Loading label="Building your quiz…"/>;
+  const score=qs.filter((q,k)=>ans[k]===q.a).length;
+  if(done){
+    const pct=Math.round(score/qs.length*100);
+    return (<div style={{maxWidth:640}}>
+      <div className="pageh"><h1 style={{fontSize:25}}>Quiz result — {topic.name}</h1><p>Review each answer below, then decide what to do next.</p></div>
+      <Card style={{textAlign:"center"}}>
+        <div style={{fontFamily:"Sora",fontSize:44,fontWeight:700,color:pct>=70?"var(--ok)":pct>=40?"var(--warn)":"var(--bad)"}}>{pct}%</div>
+        <p className="muted" style={{margin:"2px 0 16px"}}>{score} correct · {qs.length-score} incorrect</p>
+        <ProgressBar value={pct}/>
+        <p className="muted" style={{fontSize:14,margin:"16px 0 0"}}>
+          {pct>=70?"Strong on this topic. Move to the next frequently asked one.":"Weakest area: "+qs.find((q,k)=>ans[k]!==q.a).q.slice(0,46)+"…"}</p>
+      </Card>
+      <div style={{marginTop:16}}>{qs.map((q,k)=><div key={k} style={{marginBottom:14}}><QuizQuestion item={q} index={k} total={qs.length} picked={ans[k]} reveal/></div>)}</div>
+      <div className="row" style={{flexWrap:"wrap"}}>
+        <Btn onClick={()=>{setAns({});setI(0);setDone(false)}}>Retry quiz</Btn>
+        <Btn variant="ghost" onClick={()=>go("learn",topic)}>Study this topic again</Btn>
+        <Btn variant="ghost" onClick={()=>go("progress")}>See progress</Btn></div>
+    </div>);
+  }
+  const answered=Object.keys(ans).length===qs.length;
+  return (<div style={{maxWidth:640}}>
+    <div className="pageh"><h1 style={{fontSize:25}}>Quiz — {topic.name}</h1><p>Five questions drawn from how this topic appears in your papers.</p></div>
+    <QuizQuestion item={qs[i]} index={i} total={qs.length} picked={ans[i]} onPick={v=>setAns({...ans,[i]:v})}/>
+    <div className="row" style={{marginTop:16,justifyContent:"space-between"}}>
+      <Btn variant="ghost" disabled={i===0} onClick={()=>setI(i-1)}>Previous</Btn>
+      {i<qs.length-1? <Btn disabled={ans[i]===undefined} onClick={()=>setI(i+1)}>Next</Btn>
+        : <Btn disabled={!answered} onClick={()=>setDone(true)}>Submit quiz</Btn>}
+    </div>
+  </div>);
+}
+
+function Progress({go,subjectId}){
+  const [p,setP]=useState(null);
+  useEffect(()=>{api.getProgress(subjectId).then(setP)},[]);
+  if(!p) return <Loading/>;
+  return (<>
+    <div className="pageh"><h1 style={{fontSize:25}}>Your progress</h1><p>{MOCK.student.subject} · updated after every quiz and lecture.</p></div>
+    <div className="grid" style={{gridTemplateColumns:"repeat(auto-fit,minmax(170px,1fr))",marginBottom:20}}>
+      <StatCard label="Overall progress" value={p.overall+"%"} sub="of detected topics"/>
+      <StatCard label="Quiz average" value={p.quizAvg+"%"} sub="last 5 quizzes"/>
+      <StatCard label="Topics completed" value={`${p.topicsDone}/${p.topicsTotal}`}/>
+      <StatCard label="Lectures finished" value={p.lectures} sub="audio lectures"/>
+    </div>
+    <div className="grid" style={{gridTemplateColumns:"repeat(auto-fit,minmax(290px,1fr))"}}>
+      <Card><h3 style={{fontSize:16,marginBottom:14}}>Recent quiz scores</h3>
+        <div className="mini">{p.recent.slice().reverse().map((r,i)=><div key={i} style={{height:r.s+"%"}} title={r.t+" — "+r.s+"%"}/>)}</div>
+        <div className="row" style={{justifyContent:"space-between",marginTop:8}}>
+          {p.recent.slice().reverse().map((r,i)=><span key={i} className="muted" style={{fontSize:11.5,flex:1,textAlign:"center"}}>{r.s}%</span>)}</div>
+      </Card>
+      <Card><h3 style={{fontSize:16,marginBottom:14}}>Topic-wise performance</h3>
+        {p.byTopic.map(t=>(<div key={t.t} style={{marginBottom:12}}>
+          <div className="row" style={{justifyContent:"space-between",fontSize:13.5,marginBottom:5}}>
+            <span>{t.t}</span><span className="muted">{t.s?t.s+"%":"not attempted"}</span></div>
+          <ProgressBar value={t.s}/></div>))}
+      </Card>
+    </div>
+  </>);
+}
+
+function Material({files,go,selectedSubject,subjects,selectedSubjectId,onSubjectChange,onAddSubject}){
+  const [showAdd,setShowAdd]=useState(false);
+  const grouped=subjects.reduce((a,s)=>{(a[s.course] ||= []).push(s);return a},{});
+  return (<>
+    <div className="pageh"><div className="row" style={{justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap"}}>
+      <div><h1 style={{fontSize:25}}>Study material</h1><p>Organise your courses and keep every subject's material separate.</p></div>
+      <Btn onClick={()=>setShowAdd(true)}>＋ Add subject</Btn>
+    </div></div>
+    <Card style={{marginBottom:18,padding:16}}>
+      <div className="subject-head"><div><div className="muted" style={{fontSize:12.5}}>CURRENT SUBJECT</div><b style={{fontSize:17}}>{selectedSubject?.name}</b></div>
+        <select className="subject-select" value={selectedSubjectId} onChange={e=>onSubjectChange(e.target.value)}>
+          {Object.entries(grouped).map(([course,list])=><optgroup label={course} key={course}>{list.map(s=><option value={s.id} key={s.id}>{s.name}</option>)}</optgroup>)}
+        </select>
+      </div>
+      <div className="subject-tree">{Object.entries(grouped).map(([course,list])=><div key={course} className="course-block">
+        <div className="course-title">▾ {course}</div>{list.map(s=><button key={s.id} className={"subject-row"+(s.id===selectedSubjectId?" active":"")} onClick={()=>onSubjectChange(s.id)}><span>○</span>{s.name}{s.id===selectedSubjectId&&<span className="subject-check">✓</span>}</button>)}
+      </div>)}</div>
+    </Card>
+    {["notes","pyq"].map(kind=><Card key={kind} style={{marginBottom:16}}>
+      <div className="row" style={{justifyContent:"space-between"}}><h3 style={{fontSize:16}}>{kind==="notes"?"Class notes":"Previous year questions"}</h3><span className="pill">{files.filter(f=>f.kind===kind).length} files</span></div>
+      {files.filter(f=>f.kind===kind).length===0?<p className="muted">Nothing uploaded for {selectedSubject?.name} yet.</p>:files.filter(f=>f.kind===kind).map(f=><div key={f.id} className="file"><span className="name">📄 {f.name}</span><span className="muted" style={{fontSize:13}}>{f.size} · {f.date}</span></div>)}
+    </Card>)}
+    <Btn onClick={()=>go("upload")}>Upload more material</Btn>
+    {showAdd&&<Modal title="Add a subject" onClose={()=>setShowAdd(false)}>
+      <label className="field"><span>Course</span><select id="newCourse" className="subject-select"><option>Course 4</option><option>Course 5</option><option>Course 6</option></select></label>
+      <label className="field"><span>Subject name</span><input id="newSubject" placeholder="e.g. Operating Systems"/></label>
+      <div className="row" style={{justifyContent:"flex-end"}}><Btn variant="ghost" size="sm" onClick={()=>setShowAdd(false)}>Cancel</Btn><Btn size="sm" onClick={()=>{const n=document.getElementById("newSubject").value.trim();if(!n)return;onAddSubject(document.getElementById("newCourse").value,n);setShowAdd(false)}}>Add subject</Btn></div>
+    </Modal>}
+  </>);
+}
+
+function Profile({user,go}){
+  return (<div style={{maxWidth:520}}>
+    <div className="pageh"><h1 style={{fontSize:25}}>Profile</h1></div>
+    <Card>
+      <div className="row"><span className="dot" style={{width:48,height:48,borderRadius:14,fontSize:19}}>{user.name[0]}</span>
+        <span><div style={{fontWeight:600,fontSize:17}}>{user.name}</div><div className="muted" style={{fontSize:14}}>{user.email}</div></span></div>
+      <div style={{marginTop:18}}>
+        {[["Branch",user.branch],["Semester",user.semester],["Active subject",user.subject]].map(([k,v])=>
+          <div key={k} className="row" style={{justifyContent:"space-between",padding:"10px 0",borderTop:"1px solid var(--line)"}}>
+            <span className="muted" style={{fontSize:14}}>{k}</span><b style={{fontWeight:500}}>{v}</b></div>)}
+      </div>
+    </Card>
+    <Btn variant="ghost" style={{marginTop:16}} onClick={()=>go("logout")}>Log out</Btn>
+  </div>);
+}
+
+/* ---------------- shell + router ---------------- */
+const NAV=[["dashboard","Dashboard","▦"],["material","Study material","🗂"],["topics","Important topics","★"],["learn","Learn","▤"],["audio","Audio lectures","🎧"],["quiz","Quizzes","✎"],["progress","Progress","📈"],["profile","Profile","👤"]];
+
+function App(){
+  const [user,setUser]=useState(null),[auth,setAuth]=useState("login");
+  const [subjects,setSubjects]=useState(SUBJECTS),[subjectId,setSubjectId]=useState("dbms");
+  const [page,setPage]=useState("dashboard"),[topic,setTopic]=useState(MOCK.topics[0]);
+  const [open,setOpen]=useState(false),[bye,setBye]=useState(false),[notes,setNotes]=useState([]),[pyqs,setPyqs]=useState([]);
+  const [files,setFiles]=useState(MOCK.files),[topics,setTopics]=useState(MOCK.topics);
+  const subject=subjects.find(s=>s.id===subjectId)||subjects[0];
+  useEffect(()=>{if(!user)return;Promise.all([api.getFiles(subjectId),api.getImportantTopics(subjectId)]).then(([f,t])=>{setFiles(f);setTopics(t);setTopic(t[0]||null);setNotes([]);setPyqs([])})},[user,subjectId]);
+  const selectSubject=id=>{setSubjectId(id);setPage("material");setOpen(false)};
+  const addSubject=(course,name)=>{const id=name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+Date.now();const s={id,course,name,shortName:name.length>18?name.slice(0,18)+"…":name};setSubjects(x=>[...x,s]);setSubjectId(id);setPage("material")};
+  const go=(p,t)=>{if(p==="logout"){setBye(true);return}if(t)setTopic(t);setPage(p);setOpen(false);window.scrollTo(0,0)};
+  if(!user)return <Auth mode={auth} go={setAuth} onAuth={setUser}/>;
+  const allFiles=[...files,...notes.map(f=>({...f,kind:"notes",date:"Today"})),...pyqs.map(f=>({...f,kind:"pyq",date:"Today"}))];
+  const pages={
+    dashboard:<Dashboard user={user} go={go} topics={topics} files={allFiles} subjectId={subjectId}/>,
+    material:<Material files={allFiles} go={go} selectedSubject={subject} subjects={subjects} selectedSubjectId={subjectId} onSubjectChange={selectSubject} onAddSubject={addSubject}/>,
+    upload:<Upload go={go} notes={notes} pyqs={pyqs} setNotes={setNotes} setPyqs={setPyqs} subjectId={subjectId} selectedSubject={subject}/>,
+    processing:<Processing go={go}/>,topics:<Topics go={go} subjectId={subjectId}/>,
+    learn:<Learn topic={topic} go={go} subjectId={subjectId}/>,audio:<Audio topic={topic} go={go} subjectId={subjectId}/>,
+    quiz:<Quiz topic={topic} go={go} subjectId={subjectId}/>,progress:<Progress go={go} subjectId={subjectId}/>,
+    profile:<Profile user={user} go={go}/>
+  };
+  return (<div className="shell"><aside className={"side"+(open?" open":"")}>
+    <div className="logo"><span className="dot">L</span>LearnForge</div>
+    <div className="sidebar-subject"><div className="muted" style={{fontSize:11.5,fontWeight:600,marginBottom:6}}>STUDYING</div>
+      <select className="side-select" value={subjectId} onChange={e=>selectSubject(e.target.value)}>{subjects.map(s=><option key={s.id} value={s.id}>{s.course} · {s.shortName}</option>)}</select>
+      <button className="side-add" onClick={()=>go("material")}>＋ Add / manage subjects</button>
+    </div>
+    {NAV.map(([k,l,i])=><button key={k} className={"nav"+(page===k?" on":"")} onClick={()=>go(k)}><span>{i}</span>{l}</button>)}
+    <button className="nav" style={{marginTop:6}} onClick={()=>setBye(true)}><span>⎋</span>Log out</button>
+    <div style={{marginTop:22,padding:"14px",background:"#f4f3ff",borderRadius:12}}><div style={{fontSize:13.5,fontWeight:600}}>Notes + PYQs</div><p className="muted" style={{fontSize:12.5,margin:"5px 0 10px"}}>Add another paper set to sharpen topic frequency.</p><Btn size="sm" full onClick={()=>go("upload")}>Upload material</Btn></div>
+  </aside><div style={{flex:1,minWidth:0}}><div className="top"><button className="btn ghost sm" onClick={()=>setOpen(!open)}>☰</button><span className="row" style={{gap:8}}><span className="dot">L</span><b style={{fontFamily:"Sora"}}>LearnForge</b></span><span className="dot" style={{background:"#ecedf5",color:"var(--ink)"}}>{user.name[0]}</span></div><main className="main">{pages[page]}</main></div>
+    {bye&&<Modal title="Log out of LearnForge?" onClose={()=>setBye(false)}><p className="muted" style={{fontSize:14}}>Your uploads and progress stay on your account.</p><div className="row" style={{justifyContent:"flex-end"}}><Btn variant="ghost" size="sm" onClick={()=>setBye(false)}>Stay signed in</Btn><Btn size="sm" onClick={()=>{setUser(null);setBye(false);setPage("dashboard")}}>Log out</Btn></div></Modal>}
+  </div>);
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script></body></html>
